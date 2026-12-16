@@ -8,27 +8,28 @@ resource "azurerm_windows_function_app_slot" "windows_function_app_slots" {
 
   function_app_id                                = each.value.function_app_id
   name                                           = each.value.name
-  virtual_network_subnet_id                      = each.value.virtual_network_subnet_id
-  virtual_network_backup_restore_enabled         = each.value.virtual_network_backup_restore_enabled
-  tags                                           = each.value.tags
-  storage_uses_managed_identity                  = each.value.storage_uses_managed_identity
-  storage_key_vault_secret_id                    = each.value.storage_key_vault_secret_id
-  storage_account_name                           = each.value.storage_account_name
-  storage_account_access_key                     = each.value.storage_account_access_key != null ? each.value.storage_account_access_key : try(data.azurerm_key_vault_secret.storage_account_access_key[each.key].value, null)
-  service_plan_id                                = each.value.service_plan_id
-  public_network_access_enabled                  = each.value.public_network_access_enabled
-  key_vault_reference_identity_id                = each.value.key_vault_reference_identity_id
-  https_only                                     = each.value.https_only
-  functions_extension_version                    = each.value.functions_extension_version
-  ftp_publish_basic_authentication_enabled       = each.value.ftp_publish_basic_authentication_enabled
-  enabled                                        = each.value.enabled
-  daily_memory_time_quota                        = each.value.daily_memory_time_quota
-  content_share_force_disabled                   = each.value.content_share_force_disabled
-  client_certificate_mode                        = each.value.client_certificate_mode
-  client_certificate_exclusion_paths             = each.value.client_certificate_exclusion_paths
-  client_certificate_enabled                     = each.value.client_certificate_enabled
-  builtin_logging_enabled                        = each.value.builtin_logging_enabled
   app_settings                                   = each.value.app_settings
+  builtin_logging_enabled                        = each.value.builtin_logging_enabled
+  client_certificate_enabled                     = each.value.client_certificate_enabled
+  client_certificate_exclusion_paths             = each.value.client_certificate_exclusion_paths
+  client_certificate_mode                        = each.value.client_certificate_mode
+  content_share_force_disabled                   = each.value.content_share_force_disabled
+  daily_memory_time_quota                        = each.value.daily_memory_time_quota
+  enabled                                        = each.value.enabled
+  end_to_end_tls_encryption_enabled              = each.value.end_to_end_tls_encryption_enabled
+  ftp_publish_basic_authentication_enabled       = each.value.ftp_publish_basic_authentication_enabled
+  functions_extension_version                    = each.value.functions_extension_version
+  https_only                                     = each.value.https_only
+  key_vault_reference_identity_id                = each.value.key_vault_reference_identity_id
+  public_network_access_enabled                  = each.value.public_network_access_enabled
+  service_plan_id                                = each.value.service_plan_id
+  storage_account_access_key                     = each.value.storage_account_access_key != null ? each.value.storage_account_access_key : try(data.azurerm_key_vault_secret.storage_account_access_key[each.key].value, null)
+  storage_account_name                           = each.value.storage_account_name
+  storage_key_vault_secret_id                    = each.value.storage_key_vault_secret_id
+  storage_uses_managed_identity                  = each.value.storage_uses_managed_identity
+  tags                                           = each.value.tags
+  virtual_network_backup_restore_enabled         = each.value.virtual_network_backup_restore_enabled
+  virtual_network_subnet_id                      = each.value.virtual_network_subnet_id
   vnet_image_pull_enabled                        = each.value.vnet_image_pull_enabled
   webdeploy_publish_basic_authentication_enabled = each.value.webdeploy_publish_basic_authentication_enabled
 
